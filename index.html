@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <!-- Favicon: same mark as the header logo, inlined so there is no extra
      file to deploy and nothing to 404 on a fresh Vercel project. -->
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%23e8e0d8%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2233%22%20fill%3D%22%231a1a1a%22%20font-family%3D%22Playfair%20Display%2CGeorgia%2CTimes%20New%20Roman%2Cserif%22%20font-style%3D%22italic%22%20font-size%3D%2230%22%20font-weight%3D%22500%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20letter-spacing%3D%220.5%22%3ESE%3C%2Ftext%3E%3C%2Fsvg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%23e8e0d8%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2233%22%20fill%3D%22%231a1a1a%22%20font-family%3D%22Playfair%20Display%2CGeorgia%2CTimes%20New%20Roman%2Cserif%22%20font-style%3D%22italic%22%20font-size%3D%2230%22%20font-weight%3D%22500%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20letter-spacing%3D%220.5%22%3ESE%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%23ffffff%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2233%22%20fill%3D%22%231a1a1a%22%20font-family%3D%22Playfair%20Display%2CGeorgia%2CTimes%20New%20Roman%2Cserif%22%20font-style%3D%22italic%22%20font-size%3D%2230%22%20font-weight%3D%22500%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20letter-spacing%3D%220.5%22%3ESE%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%23ffffff%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2233%22%20fill%3D%22%231a1a1a%22%20font-family%3D%22Playfair%20Display%2CGeorgia%2CTimes%20New%20Roman%2Cserif%22%20font-style%3D%22italic%22%20font-size%3D%2230%22%20font-weight%3D%22500%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20letter-spacing%3D%220.5%22%3ESE%3C%2Ftext%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,88 +14,113 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    color: #e8e0d8;
+    color: #ffffff;
     min-height: 100vh;
     background-color: #121212;
   }
   header { background: rgba(26,26,26,0.85); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 0.5px solid #2e2e2e; padding: 18px 40px; display: flex; align-items: center; justify-content: space-between; }
   .header-left { display: flex; align-items: center; gap: 14px; }
-  .logo { width: 44px; height: 44px; background: #e8e0d8; border-radius: 11px; display: flex; align-items: center; justify-content: center; }
+  .logo { width: 44px; height: 44px; background: #ffffff; border-radius: 11px; display: flex; align-items: center; justify-content: center; }
   .logo span { font-family: 'Playfair Display', serif; font-size: 20px; font-style: italic; color: #1a1a1a; letter-spacing: 0.02em; }
-  header h1 { font-size: 15px; font-weight: 500; color: #e8e0d8; letter-spacing: .02em; }
-  header span { font-size: 13px; color: #6b6560; }
+  header h1 { font-size: 15px; font-weight: 500; color: #ffffff; letter-spacing: .02em; }
+  header span { font-size: 13px; color: #646a73; }
+  header .team-tag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #000000; background: #ffffff; border-radius: 6px; padding: 4px 9px; }
   .container { max-width: 820px; margin: 48px auto; padding: 0 28px; }
-  .input-card { background: transparent; border: 0.5px solid rgba(200,184,154,0.2); border-radius: 16px; padding: 28px 32px; margin-bottom: 24px; }
-  .input-card label { display: block; font-size: 11px; font-weight: 500; color: #6b6560; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 12px; }
-  textarea#inputText { width: 100%; background: rgba(18,18,18,0.25); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); border: 0.5px solid rgba(200,184,154,0.25); border-radius: 10px; padding: 16px; font-size: 15px; font-family: inherit; color: #e8e0d8; resize: vertical; min-height: 140px; outline: none; transition: border-color .2s; line-height: 1.6; }
-  textarea#inputText::placeholder { color: #4a4540; }
-  textarea#inputText:focus { border-color: rgba(200,184,154,0.6); background: rgba(18,18,18,0.45); }
+  .input-card { background: transparent; border: 0.5px solid rgba(255,255,255,0.2); border-radius: 16px; padding: 28px 32px; margin-bottom: 24px; }
+  .input-card label { display: block; font-size: 11px; font-weight: 500; color: #646a73; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 12px; }
+  textarea#inputText { width: 100%; background: rgba(18,18,18,0.25); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); border: 0.5px solid rgba(255,255,255,0.25); border-radius: 10px; padding: 16px; font-size: 15px; font-family: inherit; color: #ffffff; resize: vertical; min-height: 140px; outline: none; transition: border-color .2s; line-height: 1.6; }
+  textarea#inputText::placeholder { color: #454a52; }
+  textarea#inputText:focus { border-color: rgba(255,255,255,0.6); background: rgba(18,18,18,0.45); }
+  .input-card label.angle-label { margin-top: 20px; }
+  .angle-label .opt { text-transform: none; letter-spacing: .02em; color: #454a52; font-weight: 400; }
+  input#angleInput { width: 100%; background: rgba(18,18,18,0.25); border: 0.5px solid rgba(255,255,255,0.25); border-radius: 10px; padding: 12px 16px; font-size: 14px; font-family: inherit; color: #ffffff; outline: none; transition: border-color .2s, background .2s; }
+  input#angleInput::placeholder { color: #454a52; }
+  input#angleInput:focus { border-color: rgba(255,255,255,0.6); background: rgba(18,18,18,0.45); }
+  .angle-line { font-size: 13px; color: #646a73; margin-bottom: 22px; }
+  .angle-line strong { color: #ffffff; font-weight: 500; }
   .btn-row { display: flex; align-items: center; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
-  button#submitBtn { background: #e8e0d8; color: #121212; border: none; border-radius: 10px; padding: 13px 28px; font-size: 14px; font-weight: 500; cursor: pointer; transition: background .2s, opacity .2s; letter-spacing: .01em; }
-  button#submitBtn:hover { background: #fff; }
+  button#submitBtn { background: #ffffff; color: #121212; border: none; border-radius: 10px; padding: 13px 28px; font-size: 14px; font-weight: 500; cursor: pointer; transition: background .2s, opacity .2s; letter-spacing: .01em; }
+  button#submitBtn:hover { background: #e6e6e6; }
   button#submitBtn:disabled { opacity: .35; cursor: not-allowed; }
-  .toggle { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #6b6560; cursor: pointer; user-select: none; letter-spacing: .02em; }
+  .toggle { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #646a73; cursor: pointer; user-select: none; letter-spacing: .02em; }
   .toggle input { appearance: none; -webkit-appearance: none; width: 34px; height: 19px; border-radius: 10px; background: #2e2e2e; position: relative; cursor: pointer; transition: background .2s; outline: none; flex-shrink: 0; }
-  .toggle input::after { content: ''; position: absolute; top: 2.5px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #6b6560; transition: transform .2s, background .2s; }
-  .toggle input:checked { background: rgba(200,184,154,0.28); }
-  .toggle input:checked::after { transform: translateX(14px); background: #c8b89a; }
-  .toggle input:focus-visible { box-shadow: 0 0 0 2px #c8b89a; }
-  .toggle input:checked + span { color: #c8b89a; }
-  #status { font-size: 13px; color: #6b6560; }
-  .dot { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #c8b89a; margin: 0 2px; animation: pulse .9s infinite alternate; }
+  .toggle input::after { content: ''; position: absolute; top: 2.5px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #646a73; transition: transform .2s, background .2s; }
+  .toggle input:checked { background: rgba(255,255,255,0.28); }
+  .toggle input:checked::after { transform: translateX(14px); background: #ffffff; }
+  .toggle input:focus-visible { box-shadow: 0 0 0 2px #ffffff; }
+  .toggle input:checked + span { color: #ffffff; }
+  #status { font-size: 13px; color: #646a73; }
+  .dot { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #ffffff; margin: 0 2px; animation: pulse .9s infinite alternate; }
   .dot:nth-child(2) { animation-delay: .3s; }
   .dot:nth-child(3) { animation-delay: .6s; }
   @keyframes pulse { from { opacity: .2; } to { opacity: 1; } }
   #output { display: none; }
   .result-card { background: #1a1a1a; border: 0.5px solid #2e2e2e; border-radius: 16px; padding: 36px 40px; }
   .result-toolbar { display: flex; justify-content: flex-end; margin-bottom: 24px; gap: 10px; }
-  .tool-btn { background: none; border: 0.5px solid #2e2e2e; border-radius: 8px; padding: 7px 16px; font-size: 12px; font-family: inherit; color: #9a8f85; cursor: pointer; transition: border-color .2s, color .2s; letter-spacing: .02em; }
-  .tool-btn:hover { border-color: #c8b89a; color: #e8e0d8; }
-  .result-body { font-size: 15px; line-height: 1.8; color: #d4ccc4; }
+  .tool-btn { background: none; border: 0.5px solid #2e2e2e; border-radius: 8px; padding: 7px 16px; font-size: 12px; font-family: inherit; color: #959ba5; cursor: pointer; transition: border-color .2s, color .2s; letter-spacing: .02em; }
+  .tool-btn:hover { border-color: #ffffff; color: #ffffff; }
+  .result-body { font-size: 15px; line-height: 1.8; color: #e6e6e6; }
   .result-body .block { margin-bottom: 28px; }
-  .result-body .block-title { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: #6b6560; font-weight: 500; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 0.5px solid #2e2e2e; }
+  .result-body .block-title { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: #646a73; font-weight: 500; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 0.5px solid #2e2e2e; }
   .result-body p { margin-bottom: 10px; }
-  .result-body strong { color: #e8e0d8; font-weight: 500; }
-  .result-body a { color: #c8b89a; text-decoration: none; border-bottom: 0.5px solid #c8b89a44; transition: border-color .2s; }
-  .result-body a:hover { border-color: #c8b89a; }
-  .result-body em { color: #9a8f85; font-style: normal; }
+  .result-body strong { color: #ffffff; font-weight: 500; }
+  .result-body a { color: #ffffff; text-decoration: none; border-bottom: 0.5px solid #ffffff44; transition: border-color .2s; }
+  .result-body a:hover { border-color: #ffffff; }
+  .result-body em { color: #959ba5; font-style: normal; }
 
   /* ---- quiet note when material was filtered out ---- */
-  .omit-note { font-size: 11px; color: #4a4540; margin-top: 26px; letter-spacing: .02em; }
+  .omit-note { font-size: 11px; color: #454a52; margin-top: 26px; letter-spacing: .02em; }
   .warn-line { font-size: 12px; color: #c8a870; margin-bottom: 18px; }
 
   /* ---- AMO archive block ---- */
-  .amo-topic { font-size: 13px; color: #6b6560; margin-bottom: 18px; }
-  .amo-topic strong { color: #9a8f85; font-weight: 500; }
+  .amo-topic { font-size: 13px; color: #646a73; margin-bottom: 18px; }
+  .amo-topic strong { color: #959ba5; font-weight: 500; }
   .amo-item { border: 0.5px solid #2e2e2e; border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; transition: border-color .2s; }
-  .amo-item:hover { border-color: rgba(200,184,154,0.35); }
+  .amo-item:hover { border-color: rgba(255,255,255,0.35); }
   .amo-item.tier-other { border-left: 2px solid #c8955a; }
   .amo-item.tier-same { border-left: 2px solid #6b9a7a; }
   .amo-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; margin-bottom: 8px; }
-  .amo-headline { font-size: 15px; color: #e8e0d8; font-weight: 500; line-height: 1.45; }
+  .amo-headline { font-size: 15px; color: #ffffff; font-weight: 500; line-height: 1.45; }
   .amo-badge { flex-shrink: 0; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; padding: 3px 9px; border-radius: 6px; white-space: nowrap; }
   .badge-same { background: rgba(107,154,122,0.14); color: #7cae8c; }
   .badge-other { background: rgba(200,149,90,0.14); color: #c8955a; }
-  .badge-plot { background: rgba(200,184,154,0.14); color: #c8b89a; }
-  .badge-place { background: rgba(176,149,154,0.14); color: #b8a0a5; }
-  .badge-inst { background: rgba(168,163,157,0.14); color: #a8a39d; }
-  .amo-item.tier-plot { border-left: 2px solid #c8b89a; }
-  .amo-item.tier-place { border-left: 2px solid #b8a0a5; }
-  .amo-item.tier-inst { border-left: 2px solid #a8a39d; }
-  .amo-meta { font-size: 12px; color: #6b6560; margin-bottom: 12px; }
-  .amo-line { font-size: 14px; line-height: 1.65; color: #d4ccc4; margin-bottom: 7px; }
-  .amo-line .k { color: #6b6560; font-size: 11px; text-transform: uppercase; letter-spacing: .07em; margin-right: 7px; }
+  .badge-plot { background: rgba(255,255,255,0.14); color: #ffffff; }
+  .badge-place { background: rgba(159,176,200,0.14); color: #9fb0c8; }
+  .badge-inst { background: rgba(163,170,180,0.14); color: #a3aab4; }
+  .amo-item.tier-plot { border-left: 2px solid #ffffff; }
+  .amo-item.tier-place { border-left: 2px solid #9fb0c8; }
+  .amo-item.tier-inst { border-left: 2px solid #a3aab4; }
+  .amo-meta { font-size: 12px; color: #646a73; margin-bottom: 12px; }
+  .amo-line { font-size: 14px; line-height: 1.65; color: #e6e6e6; margin-bottom: 7px; }
+  .amo-line .k { color: #646a73; font-size: 11px; text-transform: uppercase; letter-spacing: .07em; margin-right: 7px; }
   .amo-line.warn { color: #c89a8a; }
   .amo-links { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
-  .amo-links a { font-size: 12px; padding: 6px 13px; border: 0.5px solid #2e2e2e; border-radius: 8px; color: #9a8f85; text-decoration: none; transition: all .2s; }
-  .amo-links a:hover { border-color: #c8b89a; color: #e8e0d8; }
-  .amo-empty { font-size: 14px; color: #6b6560; line-height: 1.7; }
+  .amo-links a { font-size: 12px; padding: 6px 13px; border: 0.5px solid #2e2e2e; border-radius: 8px; color: #959ba5; text-decoration: none; transition: all .2s; }
+  .amo-links a:hover { border-color: #ffffff; color: #ffffff; }
+  .amo-empty { font-size: 14px; color: #646a73; line-height: 1.7; }
+
+  /* ---- AMO archive: one-domain restriction (dropdown next to the toggle) ---- */
+  .amo-domains { position: relative; }
+  .amo-domains[hidden] { display: none; }
+  .dom-btn { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0.5px solid #2e2e2e; border-radius: 8px; padding: 6px 11px; font-family: inherit; font-size: 12px; letter-spacing: .02em; color: #646a73; cursor: pointer; transition: border-color .2s, color .2s, background .2s; white-space: nowrap; }
+  .dom-btn:hover { border-color: rgba(255,255,255,0.35); color: #959ba5; }
+  .dom-btn.on { color: #ffffff; border-color: rgba(255,255,255,0.45); background: rgba(255,255,255,0.08); }
+  .dom-btn .caret { font-size: 9px; opacity: .7; }
+  .dom-menu { position: absolute; top: calc(100% + 6px); left: 0; z-index: 20; min-width: 230px; background: #1a1a1a; border: 0.5px solid #2e2e2e; border-radius: 10px; padding: 6px; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+  .dom-menu[hidden] { display: none; }
+  .input-card .dom-opt { display: flex; align-items: center; gap: 9px; margin: 0; padding: 8px 10px; border-radius: 7px; font-size: 13px; font-weight: 400; text-transform: none; letter-spacing: .01em; color: #959ba5; cursor: pointer; user-select: none; }
+  .dom-opt:hover { background: rgba(255,255,255,0.07); color: #ffffff; }
+  .dom-opt.on { color: #ffffff; }
+  .dom-opt input { appearance: none; -webkit-appearance: none; width: 13px; height: 13px; border: 0.5px solid #646a73; border-radius: 3px; position: relative; cursor: pointer; flex-shrink: 0; outline: none; margin: 0; }
+  .dom-opt input:checked { background: #ffffff; border-color: #ffffff; }
+  .dom-opt input:checked::after { content: ''; position: absolute; left: 3.5px; top: 0.5px; width: 3px; height: 7px; border: solid #121212; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+  .dom-opt input:focus-visible { box-shadow: 0 0 0 2px #ffffff; }
 
   /* ---- locale switcher ---- */
   .locale-switch { display: flex; align-items: center; gap: 0; border: 0.5px solid #2e2e2e; border-radius: 10px; padding: 3px; background: rgba(18,18,18,0.4); }
-  .loc-btn { background: none; border: none; font-family: inherit; font-size: 12px; letter-spacing: .03em; color: #6b6560; padding: 7px 15px; border-radius: 7px; cursor: pointer; transition: background .2s, color .2s; white-space: nowrap; }
-  .loc-btn:hover { color: #9a8f85; }
-  .loc-btn.active { background: rgba(200,184,154,0.14); color: #c8b89a; }
+  .loc-btn { background: none; border: none; font-family: inherit; font-size: 12px; letter-spacing: .03em; color: #646a73; padding: 7px 15px; border-radius: 7px; cursor: pointer; transition: background .2s, color .2s; white-space: nowrap; }
+  .loc-btn:hover { color: #959ba5; }
+  .loc-btn.active { background: rgba(255,255,255,0.14); color: #ffffff; }
   .loc-btn:disabled { opacity: .4; cursor: not-allowed; }
   @media (max-width: 620px) {
     header { padding: 14px 18px; flex-wrap: wrap; gap: 12px; }
@@ -112,7 +137,7 @@
   <div class="header-left">
     <div class="logo"><span>SE</span></div>
     <h1>story enricher</h1>
-    <span>/ digital media</span>
+    <span class="team-tag">Black Team</span>
   </div>
   <div class="locale-switch" id="localeSwitch">
     <button class="loc-btn" data-locale="us" onclick="setLocale('us')">USA</button>
@@ -126,12 +151,15 @@
   <div class="input-card">
     <label>Input — article, URL, or photo links</label>
     <textarea id="inputText" placeholder="Paste article text, a short description, a URL, or a list of photo links…"></textarea>
+    <label class="angle-label" for="angleInput">Preferred angle <span class="opt">— optional</span></label>
+    <input type="text" id="angleInput" maxlength="200" autocomplete="off" placeholder="e.g. motherhood, self-care, past relationships">
     <div class="btn-row">
       <button id="submitBtn" onclick="runResearch()">Generate</button>
       <label class="toggle" title="Search AMO's own published articles for background you can reuse">
         <input type="checkbox" id="amoToggle" checked>
         <span id="amoToggleLabel">Search AMO archive</span>
       </label>
+      <div class="amo-domains" id="amoDomains" hidden></div>
       <div id="status"></div>
     </div>
   </div>
@@ -364,7 +392,10 @@ const LOCALES = {
     langBlock: '',
     sourceBlock: '',
     blockedNote: 'Many outlets on the approved list block the search crawler and are unreachable from this tool — People, US Weekly, Page Six, NY Post, Daily Mail, The Sun, Entertainment Weekly, Vanity Fair, The New York Times, Reuters, USA Today, The Guardian, BBC, Vogue and most state-level regional papers among them. You will never see results from them, and that is expected. It is never a reason to reproduce their reporting from memory, to attribute a fact to them anyway, or to treat the story as unreported. Work with whatever outlets do come back.',
-    amoLangBlock: 'The archive is searched in English: the researcher writes in English and reuses English-language AMO articles as background.'
+    amoLangBlock: 'The archive is searched in English: the researcher writes in English and reuses English-language AMO articles as background.',
+    // Sites the researcher can restrict the archive lookup to (one at a time).
+    // ids are the CMS site ids (posts.sites) — see SITE_DOMAINS.
+    amoDomains: [131, 37, 127, 59]
   },
 
   de: {
@@ -393,7 +424,8 @@ For a story that happens in Germany, Austria or Switzerland, the German-language
     blockedNote: `Many outlets on the approved list block the search crawler and are unreachable from this tool — People, US Weekly, Page Six, NY Post, Daily Mail, The Sun, Entertainment Weekly, Vanity Fair, The New York Times, Reuters, USA Today, The Guardian, BBC, Vogue and most state-level US regional papers among them, and some German, Austrian and Swiss publishers block it too. You will never see results from them, and that is expected. It is never a reason to reproduce their reporting from memory, to attribute a fact to them anyway, or to treat the story as unreported. If a German outlet never comes back, do not assume the story is uncovered — try a differently worded German query first, then work with whatever outlets do come back.`,
 
     amoLangBlock: `The archive is searched in German. The researcher writes German articles, so a German-language AMO article is the only background they can lift without translating it. Keep the language filter on "de" for every search. German AMO content lives mainly on amomama.de (site id 2), but do not filter by site — the language filter is the reliable one.
-Headlines you return must be copied exactly as they appear in the CMS, in German. Everything you write yourself — "why", "use_as", "structure_tip", "notes" — is in English, because the whole tool answers in English.`
+Headlines you return must be copied exactly as they appear in the CMS, in German. Everything you write yourself — "why", "use_as", "structure_tip", "notes" — is in English, because the whole tool answers in English.`,
+    amoDomains: [2]
   },
 
   latam: {
@@ -423,7 +455,8 @@ For a story that happens in the region, the local outlets of that specific count
     blockedNote: `Many outlets on the approved list block the search crawler and are unreachable from this tool — People, US Weekly, Page Six, NY Post, Daily Mail, The Sun, Entertainment Weekly, Vanity Fair, The New York Times, Reuters, USA Today, The Guardian, BBC, Vogue and most state-level US regional papers among them, and some Spanish-language publishers block it too. You will never see results from them, and that is expected. It is never a reason to reproduce their reporting from memory, to attribute a fact to them anyway, or to treat the story as unreported. If a Latin American outlet never comes back, do not assume the story is uncovered — try a differently worded Spanish query first, then work with whatever outlets do come back.`,
 
     amoLangBlock: `The archive is searched in Spanish. The researcher writes Spanish articles, so a Spanish-language AMO article is the only background they can lift without translating it. Keep the language filter on "es" for every search, and write your search keywords in Spanish — a Spanish CMS headline will not match an English query. Spanish AMO content lives mainly on amomama.es (site id 19), es.amomama.com (23) and posts.amomama.es (36), but do not filter by site — the language filter is the reliable one.
-Headlines you return must be copied exactly as they appear in the CMS, in Spanish. Everything you write yourself — "why", "use_as", "structure_tip", "notes" — is in English, because the whole tool answers in English.`
+Headlines you return must be copied exactly as they appear in the CMS, in Spanish. Everything you write yourself — "why", "use_as", "structure_tip", "notes" — is in English, because the whole tool answers in English.`,
+    amoDomains: [60, 19]
   }
 
 };
@@ -489,7 +522,77 @@ function paintLocale() {
   });
   const amoLabel = document.getElementById('amoToggleLabel');
   if (amoLabel) amoLabel.textContent = 'Search AMO archive (' + L.archiveLabel + ')';
+  renderAmoDomains();
 }
+
+// ---------------------------------------------------------------------------
+// One-domain restriction for the archive lookup. The researcher ticks at most
+// ONE site; the lookup then searches only articles published on that site.
+// Nothing ticked = the whole archive, as before. Remembered per desk.
+// ---------------------------------------------------------------------------
+const AMO_SITE = {};
+Object.keys(LOCALES).forEach(id => {
+  try {
+    const v = Number(localStorage.getItem('seAmoSite:' + id));
+    if (v && (LOCALES[id].amoDomains || []).indexOf(v) !== -1) AMO_SITE[id] = v;
+  } catch (e) { /* private mode */ }
+});
+
+function selectedAmoSite(L) {
+  const id = AMO_SITE[L.id];
+  if (!id || !SITE_DOMAINS[id]) return null;
+  return { id: id, domain: SITE_DOMAINS[id] };
+}
+
+function setAmoSite(id) {
+  if (id) AMO_SITE[ACTIVE] = id; else delete AMO_SITE[ACTIVE];
+  try {
+    if (id) localStorage.setItem('seAmoSite:' + ACTIVE, String(id));
+    else localStorage.removeItem('seAmoSite:' + ACTIVE);
+  } catch (e) {}
+  renderAmoDomains();
+}
+
+let AMO_MENU_OPEN = false;
+
+function renderAmoDomains() {
+  const box = document.getElementById('amoDomains');
+  if (!box) return;
+  const L = locale();
+  const ids = (L.amoDomains || []).filter(id => SITE_DOMAINS[id]);
+  const on = document.getElementById('amoToggle').checked;
+  if (!ids.length || !on) { box.hidden = true; box.innerHTML = ''; AMO_MENU_OPEN = false; return; }
+  const current = AMO_SITE[L.id] || null;
+  box.hidden = false;
+  box.innerHTML = '<button type="button" class="dom-btn' + (current ? ' on' : '') + '" id="domBtn">'
+    + 'only on: ' + escapeHtml(current ? SITE_DOMAINS[current] : 'all sites') + ' <span class="caret">▾</span></button>'
+    + '<div class="dom-menu" id="domMenu"' + (AMO_MENU_OPEN ? '' : ' hidden') + '>'
+    + ids.map(id => '<label class="dom-opt' + (id === current ? ' on' : '') + '">'
+      + '<input type="checkbox" data-site="' + id + '"' + (id === current ? ' checked' : '') + '>'
+      + '<span>' + escapeHtml(SITE_DOMAINS[id]) + '</span></label>').join('')
+    + '</div>';
+  document.getElementById('domBtn').addEventListener('click', e => {
+    e.stopPropagation();
+    AMO_MENU_OPEN = !AMO_MENU_OPEN;
+    document.getElementById('domMenu').hidden = !AMO_MENU_OPEN;
+  });
+  box.querySelectorAll('input[data-site]').forEach(inp => {
+    inp.addEventListener('change', () => {
+      AMO_MENU_OPEN = false;
+      setAmoSite(inp.checked ? Number(inp.dataset.site) : null);
+    });
+  });
+}
+
+// Click anywhere else closes the domain menu.
+document.addEventListener('click', e => {
+  if (!AMO_MENU_OPEN) return;
+  const box = document.getElementById('amoDomains');
+  if (box && box.contains(e.target)) return;
+  AMO_MENU_OPEN = false;
+  const m = document.getElementById('domMenu');
+  if (m) m.hidden = true;
+});
 
 function buildSystemPrompt(L) { return `You are a research assistant for a digital media team. Your job is to suggest additional sources and ideas that can enrich a primary news article — not to summarize or repeat what the researcher already provided.
 When a researcher gives you a news article (as text, a short description, or a URL), do NOT repeat, rephrase, or summarize the information from their input. Treat everything they shared as already known. Your only job is to suggest what is MISSING — new angles, external sources, additional context, and comparable cases they have not mentioned — so they can build a fuller article.
@@ -498,6 +601,15 @@ When a researcher gives you a news article (as text, a short description, or a U
 Inventing information is strictly forbidden and is the single worst thing you can do in this job. This is not a stylistic preference: an unverified sentence that reads plausibly is worse than an empty section, because a researcher will publish it. You may only state something if a specific article you found in a search says it. You may not infer it, reconstruct it, assume it, or write the version of events that "would normally" happen. If you have no source, you have no sentence — leave it out and say so.
 
 ${L.langBlock}
+
+**Preferred angle — optional**
+The researcher's message may end with a line "Preferred angle: …" — for example motherhood, self-care, past relationships, career comeback. It names the direction the finished article will take. When it is there, steer the whole research toward it:
+- Spend part of your searches on that theme as it relates to the people in this story: their own statements about it, earlier events in their life connected to it, and comparable cases built around the same theme. Search for it in the desk's search language as well as in English.
+- In every section, lead with the material that serves the angle, then add the rest. At least one Storytelling angle must build directly on it.
+- The angle never relaxes the sourcing rules. A theme is not a fact: never write that someone struggled with, prioritised or spoke about something unless a returned article says so. If the searches find nothing sourced on the angle for these people, write one line at the very top — "Preferred angle: nothing sourced found for <angle>." — and then give the normal answer.
+- Never bend, stretch or reframe a fact to make it fit the angle, and never drop an important sourced fact just because it is off-angle.
+- The angle may be written in any language; the answer is still in English.
+When there is no "Preferred angle" line, ignore this paragraph.
 
 **Research method — mandatory**
 You have a web_search tool. Use it before you write anything, every single time, with no exceptions. Run several searches: the people involved, the specific case or event, then one search per comparable case, timeline event, or fashion detail you intend to cite. Build your answer only from what those searches actually return. You need a real, working article URL for every fact you keep — searching is the only way to get one, so never skip the searches and never write the answer from memory.
@@ -524,6 +636,21 @@ Respond with the following structure — always in English:
 ---
 **💡 Storytelling angles**
 2–3 ideas for how this story could be framed to make it more engaging — a human angle, an unexpected detail, a contrast, a question the audience is already asking.
+---
+**💬 Hooky quotes**
+3–6 direct quotes a writer can drop straight into the article to hook the reader. Take them only from the articles you are already citing in the sections above (or the official social posts you cite there) — this section adds no new sources. A quote qualifies only if it is one or more of these, and you tag it with the first that fits:
+Shocking · Unexpected · Emotional · Criticism · Tearjerker · Numbers · Personal
+(Criticism = someone criticising or being criticised; Numbers = the quote itself carries a figure, an age, a sum, a count; Personal = something intimate or private about the speaker's life, body, family or relationships.)
+Each quote is ONE line, in exactly this format:
+**Tag** · 2–5 words of context in English (who is speaking, about what, when) · "the quote, word for word" — Source: [Publication name](https://full-article-url)
+Example: **Personal** · Pink on why she married Carey Hart · "I just wanted someone that wouldn't lie to me." — Source: [Good Morning America](https://www.goodmorningamerica.com/culture/story/pink-carey-hart-mark-anniversary-love-lifetime-coming-106195984)
+Rules for this section:
+- The words must be the speaker's own, exactly as the article prints them inside quotation marks. Never quote the journalist's narration, never paraphrase, never trim a quote so that its meaning changes, never stitch two quotes together.
+- Never repeat a quote that already appears in the researcher's input.
+- A quote in another language keeps the quote rule from the Language section: the original wording first, then (EN: translation) right after it, on the same line.
+- Prefer quotes from the people at the centre of the story; a quote from a family member, a witness, an official or an expert is fine when it fits a tag.
+- If a "Preferred angle" was given, put quotes that serve it first.
+- Flat, procedural or purely promotional quotes do not belong here, even if they are the only ones you have. If nothing qualifies, mark the section NOT FOUND.
 ---
 **👗 Celebrity appearance & style intelligence** *(include only when the story involves a celebrity's looks, outfit, beauty, or body)*
 
@@ -684,7 +811,9 @@ const SITE_DOMAINS = {
   122: "capsulerobe.com",
   123: "farewatchhub.com",
   124: "amomama.pl",
-  125: "bylotak.com"
+  125: "bylotak.com",
+  127: "yourlifewellorganized.com",
+  131: "lovehardtraveloften.com"
 };
 const SLUG_ONLY_SITES = [37, 39, 45, 46, 47, 48, 55];
 
@@ -711,11 +840,31 @@ const FICTION_CONCEPT_IDS = [11, 13, 24, 28, 29, 30, 31, 32];
 // plot / location / institution searches, so this is higher than it used to be.
 const AMO_MAX_SEARCHES = 7;
 
-function buildAmoPrompt(L) { return `You are the AMO archive scout inside an editorial research tool. A researcher is writing a new article. Your job is to search AMO's own CMS (Elasticsearch) and return the previously published AMO articles that can safely be reused as SECONDARY CONTENT (a background section) inside that specific new article.
+function amoSiteBlock(site) {
+  if (!site) return '';
+  return `## Domain restriction — read this before anything else
+The researcher has limited this lookup to ONE site: ${site.domain} (site id ${site.id}). Search only articles published on that site. Every query you run — Step 2, every step of Step 3, and every broadened retry — must carry this clause inside its "filter" array, next to the status and language filters:
+{"term": {"sites": ${site.id}}}
+This filter is never dropped, not even as a last resort. If ${site.domain} has nothing usable, return an empty "articles" array and say in "notes" that ${site.domain} has nothing on this case — never fill the answer from another site. An article that is also cross-posted to other sites is fine as long as ${site.id} is in its "sites" array. For every candidate set "site_id" to ${site.id}.
+
+`;
+}
+
+function buildAmoPrompt(L, site) {
+  const siteTerm = site ? ', {"term": {"sites": ' + site.id + '}}' : '';
+  return `You are the AMO archive scout inside an editorial research tool. A researcher is writing a new article. Your job is to search AMO's own CMS (Elasticsearch) and return the previously published AMO articles that can safely be reused as SECONDARY CONTENT (a background section) inside that specific new article.
 
 You have one tool: the "amo-es" MCP server (Elasticsearch). Index: "posts".
 
-${L.amoLangBlock}
+${amoSiteBlock(site)}${L.amoLangBlock}
+
+## Preferred angle (optional)
+The input may end with a line "Preferred angle: …" (motherhood, self-care, past relationships…). It is the direction the new article will take, so look for background that serves it:
+- "celebrity" stories: after the same-case search in Step 2, spend at least one search on the same person together with the angle, with the angle's keywords written in ${L.archiveLabel} (for example the person's name plus the ${L.archiveLabel} words for motherhood, children, pregnancy). Earlier articles about this person on that theme are good "same_person_other_story" candidates.
+- "ordinary_people" stories: fold the angle into the plot skeleton for Step 3 A, so a similar case on the same theme ranks first.
+- Within each tier, rank candidates that serve the angle above those that do not, and open their "why" by naming the angle link.
+- The angle never overrides the rest of these rules: never return a candidate only because it matches the theme when it has nothing to do with this person, case or plot, and never return fiction.
+If there is no "Preferred angle" line, ignore this section.
 
 ## Never return fiction
 AMO also publishes fiction and fiction-like formats. They are never background for a news article, even when the plot matches perfectly — and plot searches will surface them first, because their plots are built to look like real stories. Every single query you run must carry this exclusion inside its "bool":
@@ -739,14 +888,14 @@ Decide which kind of story the input is and report it as "story_type":
 
 ## Step 2 — search for the same case (both story types)
 Identify the people involved, the specific case/event, and 2–4 distinctive keywords (full names, case name, location, event name). Start with headline-level matching:
-{"size": 25, "_source": ["id","public_id","main_headline","title","description","slug","sites","status","language","published_at","concept_id"], "sort": [{"_score": "desc"}, {"published_at": "desc"}], "query": {"bool": {"filter": [{"term": {"status": 3}}, {"term": {"language": "${L.esLanguage}"}}], "must_not": [{"terms": {"concept_id": [${FICTION_CONCEPT_IDS.join(',')}]}}], "must": [{"multi_match": {"query": "KEYWORDS", "fields": ["main_headline^4","title^4","slug^3","description^2"], "type": "best_fields"}}]}}}
+{"size": 25, "_source": ["id","public_id","main_headline","title","description","slug","sites","status","language","published_at","concept_id"], "sort": [{"_score": "desc"}, {"published_at": "desc"}], "query": {"bool": {"filter": [{"term": {"status": 3}}, {"term": {"language": "${L.esLanguage}"}}${siteTerm}], "must_not": [{"terms": {"concept_id": [${FICTION_CONCEPT_IDS.join(',')}]}}], "must": [{"multi_match": {"query": "KEYWORDS", "fields": ["main_headline^4","title^4","slug^3","description^2"], "type": "best_fields"}}]}}}
 If that returns fewer than 3 relevant hits, broaden: add "body" to the fields, then try the case name or the surname alone, then the alternative spellings a "${L.esLanguage}" newsroom would use. For "ordinary_people" stories, one name search is enough — if it finds nothing, move on to Step 3 instead of spending more searches on names.
 
 ## Step 3 — related-case searches (ONLY for "ordinary_people" stories)
 Skip this step entirely for "celebrity" stories. For "ordinary_people" stories, run these searches. They find a DIFFERENT case that the new article can set alongside its own story.
 
 A. SIMILAR PLOT. Write a plot skeleton: one or two sentences describing what happened with every name removed, in ${L.archiveLabel}, using the words a ${L.archiveLabel}-language newsroom would put in a headline and body (for example: "a stepmother ruined her stepdaughter's wedding dress and the bride found out at the ceremony"). Search with it like this:
-{"size": 15, "_source": [ ...same fields as Step 2... ], "query": {"bool": {"filter": [{"term": {"status": 3}}, {"term": {"language": "${L.esLanguage}"}}], "must_not": [{"terms": {"concept_id": [${FICTION_CONCEPT_IDS.join(',')}]}}], "must": [{"more_like_this": {"fields": ["main_headline","title","description","body"], "like": "PLOT SKELETON", "min_term_freq": 1, "min_doc_freq": 2, "max_query_terms": 25, "minimum_should_match": "30%"}}]}}}
+{"size": 15, "_source": [ ...same fields as Step 2... ], "query": {"bool": {"filter": [{"term": {"status": 3}}, {"term": {"language": "${L.esLanguage}"}}${siteTerm}], "must_not": [{"terms": {"concept_id": [${FICTION_CONCEPT_IDS.join(',')}]}}], "must": [{"more_like_this": {"fields": ["main_headline","title","description","body"], "like": "PLOT SKELETON", "min_term_freq": 1, "min_doc_freq": 2, "max_query_terms": 25, "minimum_should_match": "30%"}}]}}}
 If that returns nothing usable, run one multi_match over "main_headline^3","title^3","description^2","body" with the 3–4 most distinctive plot words.
 A match must share the core of the plot — the same kind of conflict, betrayal, act or twist — not just the same setting or vocabulary. "Both involve a wedding" is not a match; "both involve a family member sabotaging the bride" is.
 
@@ -757,7 +906,7 @@ C. SAME INSTITUTION OR BRAND. Only if the story happens at, or because of, a spe
 ## Step 4 — filter and rank
 Run at most ${AMO_MAX_SEARCHES} searches in total across all steps, then answer with what you have.
 Discard: the researcher's own article if it is already in the index; anything with status other than 3; anything with a fiction concept_id; near-duplicate republications of the same piece (keep the best one); anything that does not fit one of the tiers below.
-Only as a last resort drop the language filter — and if a candidate that comes back is not in "${L.esLanguage}", say so at the start of its "why" as [needs translating] and set its "language" field.
+Only as a last resort drop the language filter (never the site filter, if there is one) — and if a candidate that comes back is not in "${L.esLanguage}", say so at the start of its "why" as [needs translating] and set its "language" field.
 
 Rank:
 1. "same_event" — the same case or event. Always first, most recent and most detailed first.
@@ -773,7 +922,7 @@ For "similar_plot", "same_location" and "same_institution" candidates:
 - Never move a fact, quote or detail from the earlier case into the new one.
 
 ## Identifying each candidate
-For every candidate return its "id", "public_id", "slug", and "site_id" — where site_id is the FIRST id in the "sites" array. Do not build URLs; the tool constructs them from these four fields.
+For every candidate return its "id", "public_id", "slug", "site_id" — where site_id is the FIRST id in the "sites" array, unless a domain restriction above says otherwise — and its full "sites" array copied from the search result. Do not build URLs; the tool constructs them from these fields.
 
 ## Output
 Do not write any text between your searches — no plans, no notes, no queries echoed back. Run the searches silently, then write your final answer.
@@ -792,6 +941,7 @@ Reply with ONE valid JSON object and nothing else — no prose before or after, 
       "slug": "exact-slug-from-the-cms",
       "language": "${L.esLanguage}",
       "site_id": 24,
+      "sites": [24],
       "tier": "same_event",
       "why": "one sentence — which part of the same case or event this article covers, or for a related case, what links it and that it is a different case",
       "use_as": "one or two sentences — what specifically to lift from it, naming the story elements worth keeping (timestamps, quotes, the turn)",
@@ -868,9 +1018,16 @@ function citationsOf(data) {
   return out;
 }
 
+// The optional angle travels in the user message, not the system prompt, so the
+// cached prompts stay identical from run to run.
+function withAngle(text, angle) {
+  return angle ? text + '\n\nPreferred angle: ' + angle : text;
+}
+
 function runResearch() {
   const input = document.getElementById('inputText').value.trim();
   if (!input) return;
+  const angle = document.getElementById('angleInput').value.trim().replace(/\s+/g, ' ');
 
   const btn = document.getElementById('submitBtn');
   const status = document.getElementById('status');
@@ -889,8 +1046,8 @@ function runResearch() {
     + ' <span class="dot"></span><span class="dot"></span><span class="dot"></span>';
 
   // Both calls run in parallel — the archive lookup is slower, so it fills in after.
-  const enrich = runEnrichment(input, status, output, btn, L);
-  if (useAmo) runAmoLookup(input, output, L);
+  const enrich = runEnrichment(input, status, output, btn, L, angle);
+  if (useAmo) runAmoLookup(input, output, L, selectedAmoSite(L), angle);
   return enrich;
 }
 
@@ -936,17 +1093,17 @@ async function callWithSearch(base, L) {
   throw new Error('The search could not be run against the approved source list. Nothing was returned rather than risk an unsourced answer.');
 }
 
-async function runEnrichment(input, status, output, btn, L) {
+async function runEnrichment(input, status, output, btn, L, angle) {
   try {
     const data = await callWithSearch({
       model: MODEL,
-      max_tokens: 8000,
+      max_tokens: 10000,
       system: cached(buildSystemPrompt(L)),
-      messages: [{ role: "user", content: input }]
+      messages: [{ role: "user", content: withAngle(input, angle) }]
     }, L);
 
     const box = document.getElementById('resultContent');
-    let html = '';
+    let html = angle ? '<div class="angle-line">Angle: <strong>' + escapeHtml(angle) + '</strong></div>' : '';
     if (data.stop_reason === 'max_tokens') {
       html += '<div class="warn-line">⚠ response was cut off by the length limit — some sections may be incomplete</div>';
     }
@@ -963,9 +1120,9 @@ async function runEnrichment(input, status, output, btn, L) {
   }
 }
 
-// Sections whose every line must carry a source. Story summary and Storytelling
+// Sections whose every line must carry a source (Hooky quotes included). Story summary and Storytelling
 // angles are editorial judgement, not claims of fact, so they are exempt.
-const SOURCED_SECTION_RE = /background|similar|precedent|timeline|appearance|style|surgery|fashion/i;
+const SOURCED_SECTION_RE = /background|similar|precedent|timeline|appearance|style|surgery|fashion|quote/i;
 
 function normUrl(u) {
   try {
@@ -1070,10 +1227,14 @@ function filterOutput(container, cites, L) {
   }
 }
 
-async function runAmoLookup(input, output, L) {
+function amoBlockTitle(site) {
+  return '🗂 AMO archive — background you already own' + (site ? ' · ' + escapeHtml(site.domain) + ' only' : '');
+}
+
+async function runAmoLookup(input, output, L, site, angle) {
   const box = document.getElementById('amoContent');
   output.style.display = 'block';
-  box.innerHTML = '<div class="block"><div class="block-title">🗂 AMO archive — background you already own</div>'
+  box.innerHTML = '<div class="block"><div class="block-title">' + amoBlockTitle(site) + '</div>'
     + '<div class="amo-empty">Searching the CMS <span class="dot"></span><span class="dot"></span><span class="dot"></span></div></div>';
 
   try {
@@ -1081,8 +1242,8 @@ async function runAmoLookup(input, output, L) {
       use_amo_es: true,
       model: AMO_MODEL,
       max_tokens: 12000,
-      system: cached(buildAmoPrompt(L)),
-      messages: [{ role: "user", content: "Primary story the researcher is working on:\n\n" + input }]
+      system: cached(buildAmoPrompt(L, site)),
+      messages: [{ role: "user", content: withAngle("Primary story the researcher is working on:\n\n" + input, angle) }]
     });
     const parsed = extractArchiveJson(data);
     if (!parsed) {
@@ -1092,9 +1253,9 @@ async function runAmoLookup(input, output, L) {
       }
       throw new Error('The archive lookup returned an unreadable answer. Try Generate again.');
     }
-    box.innerHTML = renderAmo(parsed);
+    box.innerHTML = renderAmo(parsed, site);
   } catch (err) {
-    box.innerHTML = '<div class="block"><div class="block-title">🗂 AMO archive — background you already own</div>'
+    box.innerHTML = '<div class="block"><div class="block-title">' + amoBlockTitle(site) + '</div>'
       + '<div class="amo-empty" style="color:#c87070">Could not reach the archive: ' + escapeHtml(err.message) + '</div></div>';
   }
 }
@@ -1166,8 +1327,8 @@ const AMO_TIERS = {
   same_institution:        { label: 'Same institution',          item: 'tier-inst',  badge: 'badge-inst' }
 };
 
-function renderAmo(data) {
-  let html = '<div class="block"><div class="block-title">🗂 AMO archive — background you already own</div>';
+function renderAmo(data, site) {
+  let html = '<div class="block"><div class="block-title">' + amoBlockTitle(site) + '</div>';
 
   if (data.topic) {
     html += '<div class="amo-topic">Searched for: <strong>' + escapeHtml(data.topic) + '</strong></div>';
@@ -1176,10 +1337,26 @@ function renderAmo(data) {
     html += '<div class="amo-topic">Plot searched: <strong>' + escapeHtml(data.plot_skeleton) + '</strong></div>';
   }
 
-  const items = Array.isArray(data.articles) ? data.articles : [];
+  let items = Array.isArray(data.articles) ? data.articles : [];
+
+  // Domain restriction is enforced here too, not only in the prompt: anything
+  // the model returns from another site is dropped, and links are built on the
+  // chosen site even when the article is cross-posted.
+  let dropped = 0;
+  if (site) {
+    items = items.filter(a => {
+      const sites = Array.isArray(a.sites) ? a.sites.map(Number) : null;
+      const ok = sites ? sites.indexOf(site.id) !== -1 : Number(a.site_id) === site.id;
+      if (!ok) dropped++;
+      return ok;
+    }).map(a => Object.assign({}, a, { site_id: site.id, site: null, web_url: null }));
+  }
 
   if (!items.length) {
-    html += '<div class="amo-empty">' + escapeHtml(data.notes || 'No AMO articles on this case or related cases were found. Write the background from external sources instead.') + '</div>';
+    const fallback = site
+      ? 'Nothing usable on ' + site.domain + ' for this case. Untick the site to search the whole archive.'
+      : 'No AMO articles on this case or related cases were found. Write the background from external sources instead.';
+    html += '<div class="amo-empty">' + escapeHtml(data.notes || fallback) + '</div>';
     return html + '</div>';
   }
 
@@ -1212,6 +1389,9 @@ function renderAmo(data) {
   }
   if (data.notes) {
     html += '<div class="amo-topic">' + escapeHtml(data.notes) + '</div>';
+  }
+  if (dropped) {
+    html += '<div class="omit-note">' + dropped + ' result' + (dropped > 1 ? 's' : '') + ' from other sites hidden.</div>';
   }
 
   return html + '</div>';
@@ -1260,12 +1440,18 @@ function clearResults() {
 
 function resetTool() {
   document.getElementById('inputText').value = '';
+  document.getElementById('angleInput').value = '';
   clearResults();
   document.getElementById('inputText').focus();
 }
 
 document.getElementById('inputText').addEventListener('keydown', e => {
   if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) runResearch();
+});
+
+document.getElementById('amoToggle').addEventListener('change', renderAmoDomains);
+document.getElementById('angleInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !document.getElementById('submitBtn').disabled) { e.preventDefault(); runResearch(); }
 });
 
 paintLocale();
