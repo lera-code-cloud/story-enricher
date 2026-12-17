@@ -66,7 +66,29 @@
   .result-body strong { color: #ffffff; font-weight: 500; }
   .result-body a { color: #ffffff; text-decoration: none; border-bottom: 0.5px solid #ffffff44; transition: border-color .2s; }
   .result-body a:hover { border-color: #ffffff; }
-  .result-body em { color: #959ba5; font-style: normal; }
+  .result-body em { color: inherit; font-style: italic; }
+
+  /* ---- structured answer: one item per point ---- */
+  .result-body .block { margin-bottom: 34px; }
+  .items { display: flex; flex-direction: column; }
+  .item { padding: 14px 0; border-top: 0.5px solid #262626; }
+  .item:first-child { border-top: none; padding-top: 2px; }
+  .item-title { font-size: 14px; font-weight: 500; color: #ffffff; line-height: 1.45; margin-bottom: 5px; }
+  .item-text { font-size: 14.5px; line-height: 1.7; color: #d2d5da; }
+  .item-text strong { color: #ffffff; }
+  .item.para .item-text { font-size: 15px; color: #e6e6e6; }
+  .item.subhead { padding: 18px 0 2px; border-top: none; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #959ba5; }
+  .item-src { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .result-body .item-src a { font-size: 11.5px; line-height: 1; padding: 5px 9px; border: 0.5px solid #2e2e2e; border-radius: 6px; color: #959ba5; text-decoration: none; transition: border-color .2s, color .2s; }
+  .result-body .item-src a:hover { border-color: rgba(255,255,255,0.5); color: #ffffff; }
+  .result-body .item-src a::after { content: ' ↗'; opacity: .6; }
+
+  /* ---- hooky quotes ---- */
+  .item.quote { padding: 16px 0; }
+  .q-head { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; flex-wrap: wrap; }
+  .q-tag { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; padding: 3px 8px; border-radius: 5px; background: rgba(255,255,255,0.1); color: #ffffff; }
+  .q-ctx { font-size: 12.5px; color: #959ba5; }
+  .q-text { font-size: 16px; line-height: 1.6; color: #ffffff; border-left: 2px solid rgba(255,255,255,0.35); padding-left: 14px; }
 
   /* ---- quiet note when material was filtered out ---- */
   .omit-note { font-size: 11px; color: #454a52; margin-top: 26px; letter-spacing: .02em; }
@@ -686,6 +708,9 @@ Rules:
 - Be specific and factual. No vague filler.
 - If a URL is provided, treat it as the primary story and search around it for everything else.
 - Keep each point concise — 1–2 sentences per item.
+- Layout of every list item (Background, Similar cases, Timeline, Storytelling angles, Celebrity appearance): its own line starting with "- ", then a bold lead-in of 2–6 words ending in a colon (for Timeline: the date), then 1–2 sentences, then " Source: [Publication](https://full-article-url)" at the end of the SAME line. Never put two points in one line and never split one point across lines. Example:
+- **Kept the romance private:** The couple never posted together before the wedding. Source: [Hello Magazine](https://www.hellomagazine.com/...)
+- Write nothing before the first heading — no preamble, no "Let me search", no "Now I have everything". Between searches write nothing at all.
 - Do not add commentary outside this structure.
 - Every single fact, death, date, case, event, quote, or statistic MUST have a source attached, that source must be one of the approved outlets listed above, and the link must be the exact article URL that web_search returned for that fact. Format: Source: [Publication name](https://full-article-url) — the hyperlink is mandatory every time. Never write a bare publication name with no link.
 - NEVER link to a homepage, a section page, a tag page, an author page, or a search results page. A URL that is only a domain — https://www.tmz.com, https://people.com, https://www.foxnews.com — is forbidden and counts as a broken source. If web_search did not give you a specific article URL from an approved outlet for a fact, DELETE that fact from your answer. Deleting the fact is always the correct choice; linking to a homepage never is.
@@ -1194,29 +1219,24 @@ function filterOutput(container, cites, L) {
     const titleEl = block.querySelector('.block-title');
     const title = titleEl ? titleEl.textContent : '';
     const needsSource = SOURCED_SECTION_RE.test(title);
-    const p = block.querySelector('p');
-    if (!p) return;
 
-    const kept = p.innerHTML.split(/<br\s*\/?>/i).filter(frag => {
-      const plain = frag.replace(/<[^>]*>/g, '').trim();
-      if (!plain) return false;
-      if (plain.length < 25) return true;                    // sub-headings, spacers
-      if (/NOT FOUND/i.test(plain)) { dropped++; return false; }
+    block.querySelectorAll('.item').forEach(item => {
+      const plain = item.textContent.trim();
+      if (!plain) { item.remove(); return; }
+      if (item.classList.contains('subhead') || plain.length < 25) return;   // sub-headings, spacers
+      if (/NOT FOUND/i.test(plain)) { dropped++; item.remove(); return; }
 
-      const hrefs = [];
-      frag.replace(/href="([^"]+)"/gi, (m, h) => { hrefs.push(h); return m; });
-
+      const hrefs = Array.from(item.querySelectorAll('a[href]')).map(a => a.getAttribute('href'));
       if (!hrefs.length) {
-        if (needsSource) { dropped++; return false; }        // a claim with no source
-        return true;                                         // summary / angles: no claim of fact
+        if (needsSource) { dropped++; item.remove(); }    // a claim with no source
+        return;                                           // summary / angles: no claim of fact
       }
-      if (hrefs.some(h => !linkPasses(h, cites, L))) { dropped++; return false; }
-      return true;
+      if (hrefs.some(h => !linkPasses(h, cites, L))) { dropped++; item.remove(); }
     });
 
-    const substantive = kept.filter(f => f.replace(/<[^>]*>/g, '').trim().length >= 25);
-    if (!substantive.length) { block.remove(); return; }
-    p.innerHTML = kept.join('<br>');
+    const left = Array.from(block.querySelectorAll('.item'))
+      .filter(i => !i.classList.contains('subhead') && i.textContent.trim().length >= 25);
+    if (!left.length) block.remove();
   });
 
   if (dropped) {
@@ -1397,26 +1417,92 @@ function renderAmo(data, site) {
   return html + '</div>';
 }
 
+// Inline markdown → HTML: escape first, then bold / italic / links.
+function mdInline(t) {
+  return String(t)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+    .replace(/(^|[^*])\*([^*\s][^*]*?)\*(?!\*)/g,'$1<em>$2</em>')
+    .replace(/\[([^\]]+)\]\((https?[^\)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+}
+
+// Pulls a trailing "Source: [A](url), [B](url)" off a line so the sources can
+// sit under the text as small links instead of trailing inside the sentence.
+function splitSources(line) {
+  const m = line.match(/\s*[—–-]?\s*\(?\s*(?:Sources?|Джерело|Quelle|Fuente)\s*:\s*((?:\[[^\]]+\]\([^)\s]+\)[\s,;·&and]*)+)\)?\s*\.?\s*$/i);
+  if (!m) return { text: line, links: [] };
+  const links = [];
+  m[1].replace(/\[([^\]]+)\]\((https?[^)\s]+)\)/g, (x, t, u) => { links.push({ t: t, u: u }); return x; });
+  return { text: line.slice(0, m.index).replace(/[\s—–-]+$/, ''), links: links };
+}
+
+function srcHtml(links) {
+  if (!links.length) return '';
+  return '<div class="item-src">' + links.map(l =>
+    '<a href="' + escapeHtml(l.u) + '" target="_blank" rel="noopener">' + escapeHtml(l.t) + '</a>').join('') + '</div>';
+}
+
+function renderItem(raw, isQuotes) {
+  let line = raw.replace(/^\s*(?:[-•–]|\*(?=\s)|\d+[.)])\s+/, '').trim();
+  if (!line) return '';
+  const bullet = line !== raw.trim();
+
+  // A line that is nothing but bold text is a sub-heading inside a section.
+  const only = line.match(/^\*\*([^*]+)\*\*:?$/);
+  if (only) return '<div class="item subhead">' + escapeHtml(only[1].replace(/:$/, '')) + '</div>';
+
+  const sp = splitSources(line);
+  let text = sp.text;
+
+  if (isQuotes) {
+    // **Tag** · context · "quote"
+    const q = text.match(/^\*\*([^*]+)\*\*\s*[·•|:—–-]\s*(.*?)\s*[·•|]\s*(["“„«].*)$/);
+    if (q) {
+      return '<div class="item quote"><div class="q-head"><span class="q-tag">' + escapeHtml(q[1]) + '</span>'
+        + '<span class="q-ctx">' + mdInline(q[2]) + '</span></div>'
+        + '<div class="q-text">' + mdInline(q[3]) + '</div>' + srcHtml(sp.links) + '</div>';
+    }
+  }
+
+  // "**Lead-in:** rest" → title on its own line, body under it.
+  let title = '';
+  const lead = text.match(/^\*\*(.{2,140}?)\*\*\s*[:—–-]?\s*(.+)$/);
+  if (lead) {
+    title = lead[1].replace(/[:\s]+$/, '');
+    text = lead[2].replace(/^[:—–-]\s*/, '');
+  }
+  const cls = (bullet || title || sp.links.length) ? 'item' : 'item para';
+  return '<div class="' + cls + '">'
+    + (title ? '<div class="item-title">' + mdInline(title) + '</div>' : '')
+    + '<div class="item-text">' + mdInline(text) + '</div>'
+    + srcHtml(sp.links) + '</div>';
+}
+
 function renderContent(text) {
-  const sections = text.split(/\n---\n/);
+  // The model sometimes narrates before the answer ("Let me search…"); the
+  // answer starts at the first section heading, so drop everything before it.
+  const first = text.search(/\*\*\s*📌/);
+  if (first > 0) text = text.slice(first);
+  else {
+    const alt = text.search(/^\*\*[^\w\s*]/m);
+    if (alt > 0) text = text.slice(alt);
+  }
+
+  const sections = text.split(/\n\s*---+\s*\n/);
   return sections.map(sec => {
-    sec = sec.trim();
+    sec = sec.replace(/^-{3,}\s*/, '').trim();
     if (!sec) return '';
     const lines = sec.split('\n');
-    let title = '', body = [];
-    if (lines[0].startsWith('**') && lines[0].endsWith('**')) {
-      title = lines[0].replace(/\*\*/g,'').replace(/\*/g,'').trim();
+    let title = '', body = lines;
+    const h = lines[0].trim();
+    if (h.startsWith('**') && /\*\*\s*(\*\(.*\)\*)?\s*$/.test(h)) {
+      title = h.replace(/\*\([^)]*\)\*/g, '').replace(/\*\*/g,'').replace(/\*/g,'').trim();
       body = lines.slice(1);
-    } else {
-      body = lines;
     }
-    const html = body.join('\n')
-      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
-      .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
-      .replace(/\*(.+?)\*/g,'<em>$1</em>')
-      .replace(/\[([^\]]+)\]\((https?[^\)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')
-      .replace(/\n/g,'<br>');
-    return `<div class="block">${title ? `<div class="block-title">${title}</div>` : ''}<p>${html}</p></div>`;
+    const isQuotes = /quote/i.test(title);
+    const items = body.map(l => l.trim()).filter(Boolean).map(l => renderItem(l, isQuotes)).join('');
+    return '<div class="block">' + (title ? '<div class="block-title">' + escapeHtml(title) + '</div>' : '')
+      + '<div class="items">' + items + '</div></div>';
   }).join('');
 }
 
