@@ -144,6 +144,65 @@
   .loc-btn:hover { color: #959ba5; }
   .loc-btn.active { background: rgba(255,255,255,0.14); color: #ffffff; }
   .loc-btn:disabled { opacity: .4; cursor: not-allowed; }
+  /* ---- Getty photo finder (appears under the research result) ---- */
+  .photo-card { background: #1a1a1a; border: 0.5px solid #2e2e2e; border-radius: 16px; padding: 32px 40px; margin-top: 20px; }
+  .photo-card .ph-title { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: #646a73; font-weight: 500; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 0.5px solid #2e2e2e; }
+  .photo-card label.ph-label { display: block; font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: #646a73; margin-bottom: 10px; }
+  .photo-card label.ph-label .opt { text-transform: none; letter-spacing: .02em; color: #454a52; font-weight: 400; }
+  .photo-card textarea, .photo-card input[type=text] { width: 100%; background: rgba(18,18,18,0.25); border: 0.5px solid rgba(255,255,255,0.25); border-radius: 10px; padding: 12px 16px; font-size: 14px; font-family: inherit; color: #ffffff; outline: none; transition: border-color .2s, background .2s; }
+  .photo-card textarea { min-height: 110px; resize: vertical; line-height: 1.6; }
+  .photo-card textarea:focus, .photo-card input[type=text]:focus { border-color: rgba(255,255,255,0.6); background: rgba(18,18,18,0.45); }
+  .photo-card textarea::placeholder, .photo-card input::placeholder { color: #454a52; }
+  .ph-row { display: flex; align-items: center; gap: 16px; margin-top: 16px; flex-wrap: wrap; }
+  .ph-btn { background: #ffffff; color: #121212; border: none; border-radius: 10px; padding: 11px 22px; font-size: 13px; font-weight: 500; font-family: inherit; cursor: pointer; transition: background .2s, opacity .2s; }
+  .ph-btn:hover { background: #e6e6e6; }
+  .ph-btn:disabled { opacity: .35; cursor: default; }
+  .ph-status { font-size: 12px; color: #959ba5; }
+  .ph-status .err { color: #c87070; }
+  .tty-panel { margin-top: 22px; padding-top: 22px; border-top: 0.5px solid #2e2e2e; }
+  .tty-panel[hidden] { display: none; }
+  .tty-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 14px; margin-bottom: 14px; }
+  .tty-grid > div { min-width: 0; }
+
+  /* "+" on each research point: sends it to the photo brief */
+  .result-body #resultContent .item, #resultContent .item { position: relative; padding-right: 38px; }
+  .brief-add { position: absolute; top: 12px; right: 0; width: 24px; height: 24px; border-radius: 6px; border: 0.5px solid #2e2e2e; background: none; color: #646a73; font-size: 15px; line-height: 1; cursor: pointer; transition: border-color .2s, color .2s; font-family: inherit; }
+  .item:first-child .brief-add { top: 0; }
+  .brief-add:hover { border-color: rgba(255,255,255,0.5); color: #ffffff; }
+  .brief-add.done { color: #ffffff; border-color: rgba(255,255,255,0.5); }
+
+  /* results */
+  .ph-results { margin-top: 28px; }
+  .ph-results-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 18px; }
+  .ph-summary { font-size: 13px; color: #959ba5; line-height: 1.6; }
+  .ph-summary strong { color: #ffffff; font-weight: 500; }
+  .ph-group { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #646a73; margin: 22px 0 8px; }
+  .ph-item { display: grid; grid-template-columns: 34px 1fr auto; gap: 14px; align-items: start; padding: 14px 0; border-top: 0.5px solid #262626; }
+  .ph-num { font-size: 12px; color: #646a73; padding-top: 2px; font-variant-numeric: tabular-nums; }
+  .ph-cap { font-size: 14.5px; line-height: 1.55; color: #e6e6e6; }
+  .ph-meta { font-size: 12px; color: #646a73; margin-top: 4px; }
+  .ph-why { font-size: 13px; color: #959ba5; margin-top: 6px; line-height: 1.55; }
+  .ph-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .ph-tag { font-size: 10.5px; padding: 3px 7px; border-radius: 5px; background: rgba(255,255,255,0.07); color: #a3aab4; letter-spacing: .02em; }
+  .ph-tag.warn { background: rgba(200,168,112,0.12); color: #c8a870; }
+  .ph-open { font-size: 12px; color: #ffffff; text-decoration: none; border: 0.5px solid #2e2e2e; border-radius: 8px; padding: 7px 12px; white-space: nowrap; transition: border-color .2s; }
+  .ph-open:hover { border-color: rgba(255,255,255,0.6); }
+  .ph-note { font-size: 12px; color: #646a73; margin-top: 18px; line-height: 1.6; }
+
+  /* through the years */
+  .yr-item { display: grid; grid-template-columns: 74px 1fr auto; gap: 14px; align-items: start; padding: 16px 0; border-top: 0.5px solid #262626; }
+  .yr-year { font-size: 18px; font-weight: 500; color: #ffffff; font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .yr-sub { display: inline-block; margin-top: 6px; font-size: 11px; color: #c8a870; background: rgba(200,168,112,0.12); border-radius: 5px; padding: 2px 7px; white-space: nowrap; }
+  .yr-reason { font-size: 12.5px; color: #c8a870; margin-top: 7px; line-height: 1.55; }
+  .yr-none { font-size: 13.5px; color: #c87070; line-height: 1.55; }
+  .yr-pending { font-size: 13px; color: #454a52; }
+
+  @media (max-width: 620px) {
+    .photo-card { padding: 24px 20px; }
+    .tty-grid { grid-template-columns: 1fr; }
+    .ph-item, .yr-item { grid-template-columns: 1fr; gap: 6px; }
+  }
+
   @media (max-width: 620px) {
     header { padding: 14px 18px; flex-wrap: wrap; gap: 12px; }
     header span { display: none; }
@@ -194,6 +253,40 @@
       </div>
       <div class="result-body" id="resultContent"></div>
       <div class="result-body" id="amoContent"></div>
+    </div>
+
+    <div class="photo-card" id="photoCard">
+      <div class="ph-title">📸 Getty photos</div>
+      <label class="ph-label" for="photoBrief">Story for photos <span class="opt">— press ＋ next to any point above to bring it here, then add your own notes</span></label>
+      <textarea id="photoBrief" placeholder="The facts you are building the story on: who, what happened, the mood, any exact places…"></textarea>
+      <div class="ph-row">
+        <button class="ph-btn" id="photoBtn" onclick="runPhotoFinder()">Find 20 photos</button>
+        <label class="toggle" title="One photo per year for a transformation gallery">
+          <input type="checkbox" id="ttyToggle">
+          <span>Through the years</span>
+        </label>
+        <div class="ph-status" id="photoStatus"></div>
+      </div>
+      <div class="tty-panel" id="ttyPanel" hidden>
+        <div class="tty-grid">
+          <div>
+            <label class="ph-label" for="ttyPerson">Person</label>
+            <input type="text" id="ttyPerson" placeholder="e.g. Simon Cowell" autocomplete="off">
+          </div>
+          <div>
+            <label class="ph-label" for="ttyType">Transformation</label>
+            <input type="text" id="ttyType" placeholder="face transformation · weight loss · looks at Emmy Awards" autocomplete="off">
+          </div>
+        </div>
+        <label class="ph-label" for="ttyYears">Years <span class="opt">— any number; ranges like 2002-2008 work too</span></label>
+        <input type="text" id="ttyYears" placeholder="1998, 2000, 2001, 2005, 2006, 2015, 2018, 2022, 2026" autocomplete="off">
+        <div class="ph-row">
+          <button class="ph-btn" id="ttyBtn" onclick="runThroughYears()">Find a photo for each year</button>
+          <div class="ph-status" id="ttyStatus"></div>
+        </div>
+      </div>
+      <div class="ph-results" id="photoResults"></div>
+      <div class="ph-results" id="ttyResults"></div>
     </div>
   </div>
 
@@ -1067,6 +1160,7 @@ function runResearch() {
   output.style.display = 'none';
   document.getElementById('resultContent').innerHTML = '';
   document.getElementById('amoContent').innerHTML = '';
+  resetPhotoFinder();
   status.innerHTML = 'Searching the web in ' + (L.id === 'us' ? 'English' : L.archiveLabel + ' and English')
     + ' <span class="dot"></span><span class="dot"></span><span class="dot"></span>';
 
@@ -1134,6 +1228,7 @@ async function runEnrichment(input, status, output, btn, L, angle) {
     }
     box.innerHTML = html + renderContent(textOf(data));
     filterOutput(box, citationsOf(data), L);
+    addBriefButtons(box);
 
     output.style.display = 'block';
     status.innerHTML = '';
@@ -1521,6 +1616,7 @@ function clearResults() {
   document.getElementById('output').style.display = 'none';
   document.getElementById('resultContent').innerHTML = '';
   document.getElementById('amoContent').innerHTML = '';
+  resetPhotoFinder();
   document.getElementById('status').innerHTML = '';
 }
 
@@ -1533,6 +1629,544 @@ function resetTool() {
 
 document.getElementById('inputText').addEventListener('keydown', e => {
   if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) runResearch();
+});
+
+// ===========================================================================
+// GETTY PHOTO FINDER
+// Runs after the research result. Two modes:
+//   • Find 20 photos — photos that fit the story the researcher pasted in.
+//   • Through the years — one photo per requested year for a transformation.
+// Only Getty Images. The model reads Getty keyword pages
+// (gettyimages.com/photos/<words>) and each photo's own page with Anthropic's
+// web fetch tool. Getty's search pages (/search/…) are closed to robots, the
+// keyword pages and photo pages are not.
+// The web fetch tool can only open URLs that already appear in the
+// conversation, so the tool first asks the model what to look for (a short
+// planning call with no tools), builds the Getty URLs itself, and hands them
+// over in the second call.
+// ===========================================================================
+
+const GETTY_DOMAINS = ['gettyimages.com', 'www.gettyimages.com'];
+const PHOTO_TARGET = 20;
+const PHOTO_BATCH_QUERIES = 4;   // keyword pages per call
+const TTY_BATCH_YEARS = 3;       // years per call
+const GETTY_PARALLEL = 2;        // calls at once — Getty starts refusing pages when hit too fast
+
+function gettyFetchTool(maxUses) {
+  return { type: 'web_fetch_20250910', name: 'web_fetch', max_uses: maxUses,
+           allowed_domains: GETTY_DOMAINS, max_content_tokens: 12000 };
+}
+
+// "Kelly Ripa smiling" → https://www.gettyimages.com/photos/kelly-ripa-smiling
+function gettySlug(q) {
+  return String(q).normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/&/g, ' and ').replace(/['’`]/g, '')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+function gettyPage(q) { return 'https://www.gettyimages.com/photos/' + gettySlug(q); }
+
+// A photo's own page: https://www.gettyimages.com/detail/<kind>/<slug>/<numeric id>
+function parseDetailUrl(u) {
+  if (!u) return null;
+  const clean = String(u).trim().split(/[?#]/)[0].replace(/\/+$/, '');
+  const m = clean.match(/^https?:\/\/(?:www\.)?gettyimages\.com\/detail\/[a-z-]+\/[^\/\s]+\/(\d{4,})$/i);
+  if (!m) return null;
+  return { url: clean.replace(/^http:/, 'https:').replace('://gettyimages.com', '://www.gettyimages.com'), id: m[1] };
+}
+
+// Runs one call with the fetch tool. Long runs come back as "pause_turn";
+// the conversation is handed back so the model can finish.
+async function callWithFetch(base, maxUses) {
+  let messages = base.messages.slice();
+  const blocks = [];
+  let last = null;
+  for (let round = 0; round < 6; round++) {
+    last = await callApi(Object.assign({}, base, { messages: messages, tools: [gettyFetchTool(maxUses)], use_web_fetch: true }));
+    (last.content || []).forEach(b => blocks.push(b));
+    if (last.stop_reason !== 'pause_turn') break;
+    messages = messages.concat([{ role: 'assistant', content: last.content }]);
+  }
+  return { blocks: blocks, text: textOf(last), last: last };
+}
+
+// Everything Getty actually returned in a call: the URLs opened and the page
+// text. A photo is only accepted if its id appears here — so a link the model
+// made up can never reach the researcher.
+function fetchCorpus(blocks) {
+  let text = '', ok = 0, failed = 0;
+  (blocks || []).forEach(b => {
+    if (b.type !== 'web_fetch_tool_result') return;
+    const c = b.content || {};
+    if (c.type === 'web_fetch_result') {
+      ok++;
+      text += '\n' + (c.url || '');
+      const doc = c.content || {};
+      const data = doc.source && doc.source.data;
+      if (typeof data === 'string') text += '\n' + data;
+      if (doc.title) text += '\n' + doc.title;
+    } else {
+      failed++;
+    }
+  });
+  return { text: text, ok: ok, failed: failed };
+}
+
+function photoFromModel(p, corpus) {
+  if (!p) return null;
+  const d = parseDetailUrl(p.url);
+  if (!d) return null;
+  if (corpus.text.indexOf(d.id) === -1) return null;   // never seen on Getty in this run
+  return {
+    url: d.url, id: d.id,
+    caption: String(p.caption || '').trim(),
+    date: String(p.date || '').trim(),
+    tags: Array.isArray(p.tags) ? p.tags.map(String).slice(0, 8) : [],
+    why: String(p.why || '').trim(),
+    group: String(p.group || '').trim(),
+    query: String(p.query || '').trim(),
+    verified: p.verified === true
+  };
+}
+
+// Runs async jobs a few at a time.
+async function runLimited(items, limit, worker) {
+  const out = new Array(items.length);
+  let next = 0;
+  async function lane() {
+    while (next < items.length) {
+      const i = next++;
+      try { out[i] = await worker(items[i], i); } catch (e) { out[i] = { error: e }; }
+    }
+  }
+  const lanes = [];
+  for (let k = 0; k < Math.min(limit, items.length); k++) lanes.push(lane());
+  await Promise.all(lanes);
+  return out;
+}
+
+function chunk(arr, n) {
+  const out = [];
+  for (let i = 0; i < arr.length; i += n) out.push(arr.slice(i, i + n));
+  return out;
+}
+
+function dots() { return ' <span class="dot"></span><span class="dot"></span><span class="dot"></span>'; }
+
+// ---------- prompts ----------
+
+const PHOTO_PLAN_PROMPT = `You plan a Getty Images photo search for a celebrity-news article. The researcher gives you the facts the story is built on. You do not search; you decide what to look for. Answer with JSON only.
+
+Getty has a keyword page for almost any short phrase: https://www.gettyimages.com/photos/<words-joined-by-hyphens>. Your queries become those pages, so each query is 2–6 plain English words, written the way Getty captions and tags are written. Names exactly as in the story, in full.
+
+1. Read the mood of the story — the emotion the photos must carry:
+   - happy, proud, celebrating, in love → smiling, laughing, happy, hugging, kissing
+   - sad, grief, loss, illness, conflict, scandal → crying, emotional, sad, funeral, memorial, serious
+   - someone tells, reveals, announces, gives a speech or interview → talking, speaks, speech, interview
+   Combine: a proud mother announcing her son's wedding is "smiling" + "talking".
+2. Note what the people do in the story (the action), who is in it, and where it happened.
+3. Write 8–12 queries that together can give 20 photos:
+   - the main person with the mood words (3–4 queries, e.g. "kelly ripa smiling", "kelly ripa laughing");
+   - the main person doing the story's action, or at the show / podcast / event where it happened ("kelly ripa speaks", "lets talk off camera with kelly ripa", "live with kelly and mark 2026");
+   - each other named person, alone and together with the main person ("michael consuelos", "kelly ripa michael consuelos");
+   - recent appearances: the main person with the current year (${new Date().getFullYear()});
+   - if the story looks back (anniversary, then-and-now, resemblance, childhood): the person at the right earlier time, e.g. a year or decade.
+4. Places: add a query for a place ONLY when the story names that exact place — a named hotel, venue, restaurant, landmark, street ("Blue Palms Resort Wildwood", "Chapel of the Bells Las Vegas"). A described or generic place ("a resort in New Jersey", "their home", "a private ceremony", a city they live in) gets no query; list it under "skipped_places".
+5. Never invent people, events or places that are not in the story.
+
+JSON shape:
+{"mood":"one short line","action":"one short line or empty","people":["Full Name"],"places":["exact named place"],"skipped_places":["generic place mentioned"],"queries":[{"q":"kelly ripa smiling","group":"Mood","purpose":"Kelly happy and proud"}]}
+"group" is one of: Mood, Action, People, Event, Recent, Throwback, Place.`;
+
+const PHOTO_PICK_PROMPT = `You choose Getty Images photos for a celebrity-news article. You have one tool, web_fetch, limited to gettyimages.com. You can open only URLs that appear in the user message or inside pages you have already opened.
+
+How Getty pages work. A keyword page (https://www.gettyimages.com/photos/...) lists photos, each with a caption and a link to the photo's own page, of the form https://www.gettyimages.com/detail/news-photo/<words>/<numeric id>. The photo's own page shows the full caption, "Date created" and keyword tags such as Smiling, Laughing, Talking, Crying, Headshot, Portrait, Full Length, Waist Up, One Person, Two People, Sunglasses, Funeral.
+
+Steps:
+1. Open each keyword page listed in the message. If one fails or is empty, note it and move on — never guess other URLs.
+2. From each page pick the best candidates for that query's purpose (the message says how many).
+3. Open each pick's own page (the /detail/ link exactly as it appeared) and keep the photo only if:
+   - every person the purpose is about is NAMED IN THE CAPTION. A tag alone is not enough: group photos that only tag the person are rejected.
+   - it carries the story's mood: for a happy story prefer Smiling / Laughing / Happiness; for a sad one Crying / Sadness / Funeral / Death / Serious / Emotion or a solemn caption, and never a laughing red-carpet shot; for talking / announcing prefer Talking / Speaking / Speech / Interview or "speaks" in the caption.
+   - for a place query, the caption names that exact place.
+   - the face is visible when the person matters: skip Sunglasses unless nothing else fits.
+   - prefer recent photos unless the purpose is a throwback.
+4. If a page gives nothing that passes, say so in notes rather than filling the list with weak photos.
+
+Answer with JSON only, no prose:
+{"photos":[{"url":"https://www.gettyimages.com/detail/news-photo/.../123456789","query":"the query it came from","group":"the query's group","caption":"short English caption, max 20 words","date":"Month D, YYYY or empty","tags":["the tags that justify the pick"],"why":"one short line: how it fits the story","verified":true}],"notes":"pages that failed or had nothing usable"}
+"verified" is true only if you opened the photo's own page. Copy URLs exactly as they appeared. Never output /photos/ keyword pages, search pages or media.gettyimages.com file links.`;
+
+const TTY_PLAN_PROMPT = `You prepare a Getty Images search for a "through the years" photo gallery in a celebrity-news article. You get a person and the kind of transformation. Answer with JSON only:
+{"kind":"face|body|event|other","keyword":"","event":"","need_tags":[],"avoid_tags":[],"rule":"one plain sentence"}
+
+- face (face transformation, ageing, looks, plastic surgery, hair): keyword "portrait"; need_tags ["Headshot","Portrait","Head and Shoulders","Close-up"]; avoid_tags ["Sunglasses"]; rule: a clear close-up of the face, one person if possible, no sunglasses.
+- body (weight loss, weight gain, figure, fitness): keyword ""; need_tags ["Full Length"]; avoid_tags []; rule: the whole body visible head to toe, one person if possible.
+- event (looks at the Emmys, Met Gala, Oscars, Cannes…): keyword = the event's short name as Getty writes it, e.g. "emmys", "met gala", "oscars", "cannes"; event = full event name; need_tags ["Full Length"]; rule: a photo from that year's edition of the event showing the full outfit.
+- other: choose sensibly and say what the photo must show in "rule".`;
+
+const TTY_PICK_PROMPT = `You find one Getty Images photo per requested year for a "through the years" gallery in a celebrity-news article. You have one tool, web_fetch, limited to gettyimages.com. You can open only URLs that appear in the user message or inside pages you have already opened.
+
+How Getty pages work. A keyword page (https://www.gettyimages.com/photos/...) lists photos, each with a caption and a link to the photo's own page, of the form https://www.gettyimages.com/detail/news-photo/<words>/<numeric id>. The photo's own page shows the full caption, "Date created" and keyword tags such as Headshot, Portrait, Full Length, Waist Up, Three Quarter Length, One Person, Two People, Sunglasses, Looking At Camera, Smiling. The year in a keyword page's name proves nothing — those pages mix years.
+
+For each year in the message, in order:
+1. Open that year's keyword pages one at a time, stopping as soon as one gives a usable photo.
+2. A photo is usable only if:
+   a. the person is NAMED IN THE CAPTION — a tag alone is not enough, so group photos that only tag the person are rejected;
+   b. it was taken in that year — check "Date created" on the photo's own page or a date in the caption;
+   c. it meets the transformation rule and the need / avoid tags given in the message.
+   Open the photo's own page (the /detail/ link exactly as it appeared) to confirm b and c. Prefer one person, a clear shot, red carpet or portrait over TV stills.
+3. If the year has no usable photo, try the neighbouring years in the order the message lists them (+1 and −1 first, then ±2, then ±3), with the same checks. When you use another year, write in "reason" one plain sentence on why: what was tried and why it failed, e.g. "No photo of him from 1998 on Getty: 1997 has none and the only 1999 photo is a Westlife group shot that does not name him."
+4. Never use the same photo for two years. When you saw a second usable photo for a year, give it as "backup" (its page need not be opened; verified false).
+5. Every year in the message must appear in your answer. If nothing usable within ±3 years, set "photo" to null and explain in "reason".
+
+Answer with JSON only, no prose:
+{"years":[{"year":"1998","used_year":"1996","photo":{"url":"https://www.gettyimages.com/detail/news-photo/.../1715504603","caption":"short English caption, max 20 words","date":"July 11, 1996","tags":["Headshot","One Person"],"verified":true},"backup":null,"reason":"..."}]}
+"used_year" equals "year" and "reason" is empty when the photo is from the requested year. Copy URLs exactly as they appeared. Never output /photos/ keyword pages, search pages or media.gettyimages.com links.`;
+
+// ---------- "+" buttons: research point → photo brief ----------
+
+function addBriefButtons(box) {
+  box.querySelectorAll('.item').forEach(item => {
+    if (item.classList.contains('subhead') || item.querySelector('.brief-add')) return;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'brief-add';
+    b.title = 'Add this to the story for photos';
+    b.textContent = '+';
+    b.addEventListener('click', () => {
+      const part = sel => { const n = item.querySelector(sel); return n ? n.textContent.replace(/\s+/g, ' ').trim() : ''; };
+      const title = part('.item-title') || [part('.q-tag'), part('.q-ctx')].filter(Boolean).join(' · ');
+      const body = part('.item-text') || part('.q-text');
+      const text = title && body ? title.replace(/[:.]$/, '') + ': ' + body : (title || body);
+      const ta = document.getElementById('photoBrief');
+      ta.value = (ta.value.trim() ? ta.value.trim() + '\n' : '') + text;
+      b.textContent = '✓';
+      b.classList.add('done');
+      setTimeout(() => { b.textContent = '+'; b.classList.remove('done'); }, 1400);
+    });
+    item.appendChild(b);
+  });
+}
+
+// ---------- Find 20 photos ----------
+
+async function planPhotoSearch(brief) {
+  const data = await callApi({
+    model: MODEL, max_tokens: 1500,
+    system: cached(PHOTO_PLAN_PROMPT),
+    messages: [{ role: 'user', content: 'Story:\n\n' + brief }]
+  });
+  const plan = extractJson(textOf(data));
+  if (!plan || !Array.isArray(plan.queries)) throw new Error('Could not read the story plan. Try again.');
+  const seen = new Set();
+  plan.queries = plan.queries.filter(q => {
+    const slug = q && q.q ? gettySlug(q.q) : '';
+    if (!slug || seen.has(slug)) return false;
+    seen.add(slug);
+    return true;
+  }).slice(0, 12);
+  if (!plan.queries.length) throw new Error('The plan had no searches. Add a few more details to the story.');
+  return plan;
+}
+
+async function runPhotoFinder() {
+  const brief = document.getElementById('photoBrief').value.trim();
+  const status = document.getElementById('photoStatus');
+  const box = document.getElementById('photoResults');
+  if (!brief) { status.innerHTML = '<span class="err">Add the story first — use ＋ next to the points above or type it in.</span>'; return; }
+  const btn = document.getElementById('photoBtn');
+  btn.disabled = true;
+  box.innerHTML = '';
+  status.innerHTML = 'Reading the story' + dots();
+  try {
+    const plan = await planPhotoSearch(brief);
+    const perQuery = Math.max(2, Math.ceil((PHOTO_TARGET + 6) / plan.queries.length));
+    const batches = chunk(plan.queries, PHOTO_BATCH_QUERIES);
+    let done = 0;
+    status.innerHTML = 'Searching Getty · ' + plan.queries.length + ' searches' + dots();
+
+    const results = await runLimited(batches, GETTY_PARALLEL, async batch => {
+      const lines = batch.map(q => '- [' + (q.group || 'Mood') + '] ' + (q.purpose || q.q) + ' — query "' + q.q + '": ' + gettyPage(q.q));
+      const msg = 'Story:\n' + brief
+        + '\n\nMood of the story: ' + (plan.mood || '')
+        + (plan.action ? '\nWhat they do in the story: ' + plan.action : '')
+        + '\n\nKeyword pages to open (one per query). Pick up to ' + perQuery + ' photos per query:\n' + lines.join('\n');
+      const r = await callWithFetch({
+        model: MODEL, max_tokens: 5000,
+        system: cached(PHOTO_PICK_PROMPT),
+        messages: [{ role: 'user', content: msg }]
+      }, batch.length * (perQuery + 1) + 2);
+      done++;
+      status.innerHTML = 'Searching Getty · ' + done + ' of ' + batches.length + ' parts done' + dots();
+      return r;
+    });
+
+    // Merge, check every link against what Getty actually returned, dedupe.
+    const order = new Map(plan.queries.map((q, i) => [gettySlug(q.q), i]));
+    const byId = new Map();
+    let refused = 0, rejected = 0;
+    const notes = [];
+    results.forEach(r => {
+      if (!r || r.error) { notes.push(r && r.error ? r.error.message : 'One part of the search failed.'); return; }
+      const corpus = fetchCorpus(r.blocks);
+      refused += corpus.failed;
+      const parsed = extractJson(r.text) || {};
+      if (parsed.notes) notes.push(String(parsed.notes));
+      (parsed.photos || []).forEach(p => {
+        const ph = photoFromModel(p, corpus);
+        if (!ph) { rejected++; return; }
+        if (!byId.has(ph.id)) byId.set(ph.id, ph);
+      });
+    });
+    let photos = Array.from(byId.values());
+    photos.sort((a, b) => (b.verified - a.verified)
+      || ((order.get(gettySlug(a.query)) ?? 99) - (order.get(gettySlug(b.query)) ?? 99)));
+    photos = photos.slice(0, PHOTO_TARGET);
+    renderPhotoResults(box, plan, photos, { refused: refused, rejected: rejected, notes: notes });
+    status.innerHTML = '';
+  } catch (err) {
+    status.innerHTML = '<span class="err">Error: ' + escapeHtml(err.message) + '</span>';
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+const PHOTO_GROUP_ORDER = ['Mood', 'Action', 'Event', 'People', 'Place', 'Recent', 'Throwback'];
+const PHOTO_GROUP_LABEL = { Mood: 'The mood of the story', Action: 'What happens in the story', Event: 'Where it happened',
+  People: 'The people in the story', Place: 'The named place', Recent: 'Recent appearances', Throwback: 'Back then' };
+
+function photoItemHtml(p, n) {
+  const tags = p.tags.map(t => '<span class="ph-tag">' + escapeHtml(t) + '</span>').join('')
+    + (p.verified ? '' : '<span class="ph-tag warn">photo page not checked</span>');
+  return '<div class="ph-item"><div class="ph-num">' + n + '</div><div>'
+    + '<div class="ph-cap">' + escapeHtml(p.caption || 'Getty photo ' + p.id) + '</div>'
+    + (p.date ? '<div class="ph-meta">' + escapeHtml(p.date) + '</div>' : '')
+    + (p.why ? '<div class="ph-why">' + escapeHtml(p.why) + '</div>' : '')
+    + (tags ? '<div class="ph-tags">' + tags + '</div>' : '')
+    + '</div><a class="ph-open" href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener">Open on Getty ↗</a></div>';
+}
+
+function renderPhotoResults(box, plan, photos, info) {
+  const n = photos.length;
+  let head = '<div class="ph-summary"><strong>' + n + ' photo' + (n === 1 ? '' : 's') + '</strong>'
+    + (n < PHOTO_TARGET ? ' — Getty has no more that fit this story' : '')
+    + (plan.mood ? '<br>Mood: ' + escapeHtml(plan.mood) : '')
+    + (plan.places && plan.places.length ? '<br>Places searched: ' + escapeHtml(plan.places.join(', ')) : '')
+    + (plan.skipped_places && plan.skipped_places.length ? '<br>Not searched — not an exact place: ' + escapeHtml(plan.skipped_places.join(', ')) : '')
+    + '</div>';
+  let html = '<div class="ph-results-head">' + head
+    + (n ? '<button class="tool-btn" onclick="copyPhotoLinks(\'photoResults\', this)">Copy links</button>' : '') + '</div>';
+
+  if (!n) html += '<div class="ph-note">No Getty photo passed the checks for this story.</div>';
+  const groups = {};
+  photos.forEach(p => { const g = PHOTO_GROUP_ORDER.indexOf(p.group) >= 0 ? p.group : 'Mood'; (groups[g] = groups[g] || []).push(p); });
+  let k = 0;
+  PHOTO_GROUP_ORDER.forEach(g => {
+    if (!groups[g]) return;
+    html += '<div class="ph-group">' + escapeHtml(PHOTO_GROUP_LABEL[g]) + '</div>';
+    groups[g].forEach(p => { k++; html += photoItemHtml(p, k); });
+  });
+
+  const extra = [];
+  if (info.refused) extra.push('Getty refused ' + info.refused + ' page' + (info.refused > 1 ? 's' : '') + ' during this search — running it again a minute later may add photos.');
+  if (info.rejected) extra.push(info.rejected + ' link' + (info.rejected > 1 ? 's' : '') + ' left out because Getty never showed them in this search.');
+  info.notes.filter(Boolean).slice(0, 4).forEach(t => extra.push(t));
+  if (extra.length) html += '<div class="ph-note">' + extra.map(escapeHtml).join('<br>') + '</div>';
+  box.innerHTML = html;
+}
+
+function copyPhotoLinks(id, btn) {
+  const links = Array.from(document.querySelectorAll('#' + id + ' a.ph-open')).map(a => a.href);
+  navigator.clipboard.writeText(links.join('\n')).then(() => {
+    btn.textContent = 'Copied';
+    setTimeout(() => btn.textContent = 'Copy links', 2000);
+  });
+}
+
+// ---------- Through the years ----------
+
+// "1998, 2000-2002 2005" → ["1998","2000","2001","2002","2005"]
+function parseYears(text) {
+  const out = [];
+  const max = new Date().getFullYear();
+  String(text).replace(/(\d{4})\s*[-–—]\s*(\d{4})|(\d{4})/g, (m, a, b, c) => {
+    if (c) out.push(+c);
+    else { let x = +a, y = +b; if (x > y) [x, y] = [y, x]; for (let i = x; i <= y && i - x < 200; i++) out.push(i); }
+    return m;
+  });
+  return Array.from(new Set(out.filter(y => y >= 1900 && y <= max))).map(String);
+}
+
+function ttyFallbackPlan(type) {
+  const t = type.toLowerCase();
+  if (/weight|body|figure|slim|full.?body|fitness/.test(t))
+    return { kind: 'body', keyword: '', event: '', need_tags: ['Full Length'], avoid_tags: [], rule: 'The whole body visible head to toe, one person if possible.' };
+  const ev = t.match(/(?:looks?|outfits?|style|fashion)\s+(?:at|from)\s+(?:the\s+)?(.+)$/);
+  if (ev) return { kind: 'event', keyword: ev[1], event: ev[1], need_tags: ['Full Length'], avoid_tags: [], rule: 'A photo from that year\'s ' + ev[1] + ' showing the full outfit.' };
+  return { kind: 'face', keyword: 'portrait', event: '', need_tags: ['Headshot', 'Portrait', 'Head and Shoulders', 'Close-up'], avoid_tags: ['Sunglasses'], rule: 'A clear close-up of the face, one person if possible, no sunglasses.' };
+}
+
+async function planThroughYears(person, type) {
+  try {
+    const data = await callApi({
+      model: MODEL, max_tokens: 600,
+      system: cached(TTY_PLAN_PROMPT),
+      messages: [{ role: 'user', content: 'Person: ' + person + '\nTransformation: ' + type }]
+    });
+    const p = extractJson(textOf(data));
+    if (p && p.kind) return p;
+  } catch (e) { /* fall back to simple rules below */ }
+  return ttyFallbackPlan(type);
+}
+
+// The keyword pages for one year: the narrow one first, then broader.
+function ttyPagesFor(person, plan, year) {
+  const qs = [];
+  if (plan.keyword) qs.push(person + ' ' + plan.keyword + ' ' + year);
+  if (plan.event && plan.event !== plan.keyword) qs.push(person + ' ' + plan.event + ' ' + year);
+  qs.push(person + ' ' + year);
+  return Array.from(new Set(qs.map(gettyPage)));
+}
+
+function ttyYearBlock(person, plan, year) {
+  const y = +year, max = new Date().getFullYear();
+  let s = 'YEAR ' + year + ':\n  main pages: ' + ttyPagesFor(person, plan, year).join('  ');
+  const order = [1, -1, 2, -2, 3, -3];
+  const fb = [];
+  order.forEach(d => {
+    const n = y + d;
+    if (n < 1900 || n > max) return;
+    fb.push('    ' + n + ': ' + ttyPagesFor(person, plan, n).join('  '));
+  });
+  if (fb.length) s += '\n  only if nothing usable for ' + year + ', in this order:\n' + fb.join('\n');
+  return s;
+}
+
+async function runThroughYears() {
+  const person = document.getElementById('ttyPerson').value.trim();
+  const type = document.getElementById('ttyType').value.trim();
+  const years = parseYears(document.getElementById('ttyYears').value);
+  const status = document.getElementById('ttyStatus');
+  const box = document.getElementById('ttyResults');
+  if (!person || !type || !years.length) {
+    status.innerHTML = '<span class="err">Fill in the person, the transformation and at least one year.</span>';
+    return;
+  }
+  const btn = document.getElementById('ttyBtn');
+  btn.disabled = true;
+  status.innerHTML = 'Preparing' + dots();
+
+  const rows = {};
+  years.forEach(y => { rows[y] = { pending: true }; });
+  const used = new Map();   // photo id → year it is used for
+  let plan;
+
+  const paint = () => renderTtyResults(box, person, type, plan, years, rows);
+  try {
+    plan = await planThroughYears(person, type);
+    paint();
+    const batches = chunk(years, TTY_BATCH_YEARS);
+    let done = 0;
+    status.innerHTML = 'Searching Getty · 0 of ' + years.length + ' years' + dots();
+
+    await runLimited(batches, GETTY_PARALLEL, async batch => {
+      const msg = 'Person: ' + person
+        + '\nTransformation: ' + type
+        + '\nRule for every photo: ' + (plan.rule || '')
+        + (plan.need_tags && plan.need_tags.length ? '\nNeed at least one of these tags: ' + plan.need_tags.join(', ') : '')
+        + (plan.avoid_tags && plan.avoid_tags.length ? '\nReject photos with these tags: ' + plan.avoid_tags.join(', ') : '')
+        + (plan.event ? '\nThe photo must be from that year\'s ' + plan.event + '.' : '')
+        + '\n\nYears and their Getty keyword pages:\n\n' + batch.map(y => ttyYearBlock(person, plan, y)).join('\n\n');
+      let r = null, err = null;
+      try {
+        r = await callWithFetch({
+          model: MODEL, max_tokens: 3000,
+          system: cached(TTY_PICK_PROMPT),
+          messages: [{ role: 'user', content: msg }]
+        }, batch.length * 7);
+      } catch (e) { err = e; }
+
+      const corpus = r ? fetchCorpus(r.blocks) : { text: '', failed: 0 };
+      const parsed = r ? (extractJson(r.text) || {}) : {};
+      const got = {};
+      (parsed.years || []).forEach(e => { if (e && e.year != null) got[String(e.year)] = e; });
+
+      batch.forEach(y => {
+        const e = got[y];
+        if (!e) {
+          rows[y] = { none: true, reason: err ? 'The search for this year failed: ' + err.message
+            : (corpus.failed ? 'Getty refused pages during this search — try again in a minute.' : 'No answer came back for this year.') };
+          return;
+        }
+        let photo = photoFromModel(e.photo, corpus);
+        let backupUsed = false;
+        if (photo && used.has(photo.id)) {
+          const b = photoFromModel(e.backup, corpus);
+          if (b && !used.has(b.id)) { photo = b; backupUsed = true; }
+          else photo = null;
+        }
+        if (photo) {
+          used.set(photo.id, y);
+          rows[y] = { photo: photo, usedYear: String(e.used_year || y), reason: String(e.reason || '').trim(), backupUsed: backupUsed };
+        } else {
+          rows[y] = { none: true, reason: String(e.reason || '').trim()
+            || (e.photo ? 'The photo found is already used for another year, or its link could not be confirmed on Getty.' : 'No usable photo within three years either side.') };
+        }
+      });
+      done += batch.length;
+      status.innerHTML = 'Searching Getty · ' + done + ' of ' + years.length + ' years' + dots();
+      paint();
+    });
+    status.innerHTML = '';
+  } catch (err) {
+    status.innerHTML = '<span class="err">Error: ' + escapeHtml(err.message) + '</span>';
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function renderTtyResults(box, person, type, plan, years, rows) {
+  const found = years.filter(y => rows[y] && rows[y].photo).length;
+  const swapped = years.filter(y => rows[y] && rows[y].photo && rows[y].usedYear !== y).length;
+  let html = '<div class="ph-results-head"><div class="ph-summary"><strong>' + escapeHtml(person) + ' — ' + escapeHtml(type) + '</strong>'
+    + '<br>' + found + ' of ' + years.length + ' years have a photo'
+    + (swapped ? ' · ' + swapped + ' from a neighbouring year' : '')
+    + (plan && plan.rule ? '<br>Every photo: ' + escapeHtml(plan.rule) : '')
+    + '</div>'
+    + (found ? '<button class="tool-btn" onclick="copyPhotoLinks(\'ttyResults\', this)">Copy links</button>' : '') + '</div>';
+
+  years.forEach(y => {
+    const r = rows[y] || {};
+    html += '<div class="yr-item"><div><div class="yr-year">' + escapeHtml(y) + '</div>';
+    if (r.photo && r.usedYear !== y) html += '<span class="yr-sub">→ ' + escapeHtml(r.usedYear) + '</span>';
+    html += '</div><div>';
+    if (r.pending) {
+      html += '<div class="yr-pending">searching…</div></div><div></div></div>';
+      return;
+    }
+    if (r.none) {
+      html += '<div class="yr-none">No photo found. ' + escapeHtml(r.reason || '') + '</div></div><div></div></div>';
+      return;
+    }
+    const p = r.photo;
+    const tags = p.tags.map(t => '<span class="ph-tag">' + escapeHtml(t) + '</span>').join('')
+      + (p.verified ? '' : '<span class="ph-tag warn">photo page not checked</span>');
+    html += '<div class="ph-cap">' + escapeHtml(p.caption || 'Getty photo ' + p.id) + '</div>'
+      + (p.date ? '<div class="ph-meta">' + escapeHtml(p.date) + '</div>' : '')
+      + (tags ? '<div class="ph-tags">' + tags + '</div>' : '')
+      + (r.usedYear !== y && r.reason ? '<div class="yr-reason">' + escapeHtml(r.reason) + '</div>' : '')
+      + '</div><a class="ph-open" href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener">Open on Getty ↗</a></div>';
+  });
+  box.innerHTML = html;
+}
+
+function resetPhotoFinder() {
+  ['photoResults', 'ttyResults', 'photoStatus', 'ttyStatus'].forEach(id => { document.getElementById(id).innerHTML = ''; });
+  document.getElementById('photoBrief').value = '';
+}
+
+document.getElementById('ttyToggle').addEventListener('change', e => {
+  document.getElementById('ttyPanel').hidden = !e.target.checked;
 });
 
 document.getElementById('amoToggle').addEventListener('change', renderAmoDomains);

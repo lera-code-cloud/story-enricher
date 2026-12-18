@@ -14,12 +14,16 @@ export default async function handler(req, res) {
     });
   }
   try {
-    const { use_amo_es, ...payload } = req.body || {};
+    const { use_amo_es, use_web_fetch, ...payload } = req.body || {};
     const headers = {
       'Content-Type': 'application/json',
       'x-api-key': process.env.ANTHROPIC_API_KEY,
       'anthropic-version': '2023-06-01'
     };
+    const betas = [];
+    // The photo finder reads Getty Images pages with Anthropic's web fetch tool,
+    // which is still a beta feature and needs its own header.
+    if (use_web_fetch) betas.push('web-fetch-2025-09-10');
     // Attach the Elasticsearch MCP server only for the archive lookup call.
     if (use_amo_es) {
       if (!process.env.AMO_ES_MCP_URL) {
@@ -30,8 +34,9 @@ export default async function handler(req, res) {
       payload.mcp_servers = [
         { type: 'url', url: process.env.AMO_ES_MCP_URL, name: 'amo-es' }
       ];
-      headers['anthropic-beta'] = 'mcp-client-2025-04-04';
+      betas.push('mcp-client-2025-04-04');
     }
+    if (betas.length) headers['anthropic-beta'] = betas.join(',');
     const upstream = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers,
